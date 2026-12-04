@@ -547,3 +547,17 @@ function toolResetSim() {
         addEntry("err", "Script Engine unavailable", String(e));
     }
 }
+
+function toolClearCanvas() {
+    var js = "var lw = ipc.appWindow().getActiveWorkspace().getLogicalWorkspace(); var names = getDevices(); for (var i = 0; i < names.length; i++) { lw.removeDevice(names[i]); } names.length;";
+    try {
+        $se("runCode", js).then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "Canvas cleared" : "Clear canvas failed");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Clear canvas failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
