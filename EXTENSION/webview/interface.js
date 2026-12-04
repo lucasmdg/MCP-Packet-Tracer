@@ -534,3 +534,16 @@ function toolToggleSim() {
         addEntry("err", "Script Engine unavailable", String(e));
     }
 }
+
+function toolResetSim() {
+    try {
+        $se("runCode", "ipc.simulation().resetSimulation();").then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "Simulation reset" : "Reset failed");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Reset failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
