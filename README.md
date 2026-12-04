@@ -1,8 +1,39 @@
 # Packet Tracer MCP — Edición Minimalista Local
 
+![Packet Tracer MCP Banner](assets/hero-banner.jpg)
+
 Controla **Cisco Packet Tracer** con IA desde tu propio equipo: describe una red en lenguaje natural y tu agente la planifica, la despliega en vivo, configura routers/switches/PCs y verifica conectividad real con `ping` y simulación capa por capa.
 
-> **Licencia MIT:** Sí, puedes usar, modificar y redistribuir libremente este proyecto manteniendo la atribución original (ver sección de [Créditos](#créditos-y-licencia)).
+> **Licencia MIT:** Puedes usar, modificar y redistribuir libremente este proyecto manteniendo la atribución original (ver sección de [Créditos](#créditos-y-licencia)).
+
+---
+
+## Arquitectura y flujo en vivo
+
+```mermaid
+flowchart LR
+    A["Agente IA<br/>(Antigravity / Claude / Cursor)"] -->|"MCP (stdio / :39400)"| B["Servidor Python Local<br/>(.venv + 111 tools)"]
+    B -->|"HTTP Bridge :54321<br/>(Ventana abierta)"| C["MCP Control Center<br/>(Tu .pts en Packet Tracer)"]
+    B -.->|"File Bridge %LOCALAPPDATA%<br/>(Ventana cerrada)"| D["Script Engine<br/>(core.js + main.js)"]
+    C --> D
+    D -->|"IpcAPI en vivo"| E["Cisco Packet Tracer<br/>(Topología, CLI, Pings, Simulación)"]
+```
+
+### Ciclo de despliegue y verificación
+
+```mermaid
+sequenceDiagram
+    participant U as Usuario
+    participant AI as Agente IA (MCP)
+    participant PT as Packet Tracer (Control Center)
+    U->>AI: "Crea una red con 1 Switch y 4 PCs y haz ping"
+    AI->>PT: pt_add_device / pt_add_link / pt_host_ip_config
+    PT-->>AI: Dispositivos y cables creados en vivo
+    AI->>PT: pt_fast_forward (convergencia STP)
+    AI->>PT: pt_verify_connectivity (ping real)
+    PT-->>AI: 4/4 paquetes recibidos (0% pérdida)
+    AI-->>U: Topología verificada + captura
+```
 
 ---
 
@@ -20,17 +51,18 @@ Topologías creadas, cableadas, direccionadas y simuladas en tiempo real desde t
 
 ---
 
-## Por qué esta edición
+## Funciones interactivas del MCP Control Center
 
-- **Cero binarios `.pts` descargados de internet:** compilas tu propia extensión directamente dentro de Packet Tracer a partir de 4 archivos en texto plano (`1_Script_Engine/` y `2_Custom_Interfaces/`).
-- **Seguridad local:** el puente HTTP escucha únicamente en `127.0.0.1:54321` con token por máquina guardado en `%LOCALAPPDATA%`, y si cierras la ventana del Control Center, el *File Bridge* sigue ejecutando comandos automáticamente.
-- **Interfaz MCP Control Center mejorada:** además del registro de actividad y consola JS, incluye botones interactivos directos:
-  - **List devices** — lista al instante todos los dispositivos del lienzo.
-  - **Fast Forward (STP)** — adelanta el reloj de PT para converger puertos de switches al instante.
-  - **Toggle Simulation** — alterna entre modo *Realtime* y *Simulation*.
-  - **Reset Simulation** — limpia la lista de eventos y reinicia temporizadores.
-  - **Clear canvas** — vacía el lienzo activo en un clic.
-  - **Check bridge / Canvas summary / Reload token / Copy diagnostics**.
+Además del registro de actividad y la consola JS integrada, la pestaña **Tools** incluye botones de acción directa:
+
+- **List devices** — lista al instante todos los dispositivos del lienzo.
+- **Show IPs & ports** — escanea las direcciones IPv4 configuradas en los puertos.
+- **Quick Lab (SW + 2 PCs)** — despliega un laboratorio listo para hacer ping (`192.168.1.10` y `192.168.1.20`) en 1 clic.
+- **Fast Forward (STP)** — adelanta el reloj de PT para converger puertos de switches al instante.
+- **Toggle Simulation** — alterna entre modo *Realtime* y *Simulation*.
+- **Reset Simulation** — limpia la lista de eventos y reinicia temporizadores.
+- **Clear canvas** — vacía el lienzo activo en un clic.
+- **Check bridge / Canvas summary / Reload token / Copy diagnostics**.
 
 ---
 
@@ -45,23 +77,6 @@ Topologías creadas, cableadas, direccionadas y simuladas en tiempo real desde t
 | **Verificación** | `ping` real desde PCs/routers, lectura de tablas MAC, rutas, OSPF, ARP, CDP y STP |
 | **Simulación PDU** | Envío de PDUs simples, avance paso a paso y lectura de decisiones capa por capa |
 | **Exámenes `.pka`** | Creación, apertura, marcado de ítems y calificación automática con el Activity Wizard |
-
----
-
-## Arquitectura
-
-```text
-Tu Agente IA (Antigravity / Claude / Cursor / Codex)
-        │  MCP (stdio / :39400)
-        ▼
-Servidor Python local (.venv)
-        │  HTTP Bridge (:54321 + token local)  ó  File Bridge (%LOCALAPPDATA%)
-        ▼
-MCP Control Center (tu propio .pts compilado en Cisco Packet Tracer)
-        │  IpcAPI / Script Engine
-        ▼
-Cisco Packet Tracer (dispositivos, cables, CLI, pings y simulación en vivo)
-```
 
 ---
 

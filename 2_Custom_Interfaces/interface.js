@@ -561,3 +561,32 @@ function toolClearCanvas() {
         addEntry("err", "Script Engine unavailable", String(e));
     }
 }
+
+function toolShowIps() {
+    var js = "var net = ipc.network(); var out = []; for (var i = 0; i < net.getDeviceCount(); i++) { var d = net.getDeviceAt(i); if (d.getType() === 45) continue; var ips = []; var ports = d.getPorts ? d.getPorts() : []; for (var j = 0; j < ports.length; j++) { var p = d.getPort(ports[j]); if (p && p.getIpAddress && p.getIpAddress() && p.getIpAddress() !== '0.0.0.0') { ips.push(ports[j] + ': ' + p.getIpAddress()); } } out.push(d.getName() + (ips.length ? ' [' + ips.join(', ') + ']' : ' [no IP]')); } out.join('\\n');";
+    try {
+        $se("runCode", "var _r = (function(){" + js + "})();").then(function() {
+            $se("eval", js).catch(function(){});
+            addEntry("ok", "Device IP scan triggered", "Check Console or ask your agent for full table");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "IP scan failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
+
+function toolQuickLab() {
+    var js = "lwAddDevice('SW1', 1, '2960-24TT', 500, 200); lwAddDevice('PC1', 8, 'PC-PT', 350, 420); lwAddDevice('PC2', 8, 'PC-PT', 650, 420); lwAddLink('PC1', 'FastEthernet0', 'SW1', 'FastEthernet0/1', 'straight'); lwAddLink('PC2', 'FastEthernet0', 'SW1', 'FastEthernet0/2', 'straight'); configurePcIp('PC1', false, '192.168.1.10', '255.255.255.0', '192.168.1.1', ''); configurePcIp('PC2', false, '192.168.1.20', '255.255.255.0', '192.168.1.1', '');";
+    try {
+        $se("runCode", js).then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "Quick Lab deployed (SW1 + PC1 + PC2)" : "Quick Lab failed", "192.168.1.10 & 192.168.1.20");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Quick Lab failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
