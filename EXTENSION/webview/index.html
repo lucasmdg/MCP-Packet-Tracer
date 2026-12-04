@@ -146,6 +146,7 @@ textarea::placeholder { color: var(--text-3); }
   </svg>
   <div class="name">MCP Control Center<span>v6</span></div>
   <div class="tabs">
+    <button id="themeBtn" onclick="toggleTheme()" title="Switch Dark/Light theme">Theme</button>
     <button id="tab-activity" class="on" onclick="showTab('activity')">Activity</button>
     <button id="tab-tools" onclick="showTab('tools')">Tools</button>
   </div>
@@ -185,6 +186,14 @@ textarea::placeholder { color: var(--text-3); }
     <div class="tool">
       <div><div class="t">Quick Lab (SW + 2 PCs)</div><div class="s">Deploy a ready-to-ping 1-switch, 2-PCs topology in 1 click</div></div>
       <button class="btn" onclick="toolQuickLab()">Build</button>
+    </div>
+    <div class="tool">
+      <div><div class="t">Quick Router Lab (R1 + SW + 2 PCs)</div><div class="s">Deploy a 2911 router, 2960 switch and 2 PCs with gateway</div></div>
+      <button class="btn" onclick="toolQuickRouterLab()">Build</button>
+    </div>
+    <div class="tool">
+      <div><div class="t">Export Topology</div><div class="s">Dump all devices, links and IPs to the Activity log</div></div>
+      <button class="btn" onclick="toolExportTopology()">Export</button>
     </div>
     <div class="tool">
       <div><div class="t">Fast Forward (STP)</div><div class="s">Advance Packet Tracer clock to converge switch ports immediately</div></div>

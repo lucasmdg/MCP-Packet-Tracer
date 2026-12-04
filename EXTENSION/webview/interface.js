@@ -590,3 +590,39 @@ function toolQuickLab() {
         addEntry("err", "Script Engine unavailable", String(e));
     }
 }
+
+var _manualTheme = null;
+function toggleTheme() {
+    var cur = document.documentElement.getAttribute("data-theme") || "dark";
+    _manualTheme = (cur === "dark") ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", _manualTheme);
+    var btn = document.getElementById("themeBtn");
+    if (btn) btn.textContent = _manualTheme === "dark" ? "Dark" : "Light";
+}
+
+function toolQuickRouterLab() {
+    var js = "lwAddDevice('R1', 0, '2911', 500, 100); lwAddDevice('SW1', 1, '2960-24TT', 500, 260); lwAddDevice('PC1', 8, 'PC-PT', 350, 440); lwAddDevice('PC2', 8, 'PC-PT', 650, 440); lwAddLink('R1', 'GigabitEthernet0/0', 'SW1', 'GigabitEthernet0/1', 'straight'); lwAddLink('PC1', 'FastEthernet0', 'SW1', 'FastEthernet0/1', 'straight'); lwAddLink('PC2', 'FastEthernet0', 'SW1', 'FastEthernet0/2', 'straight'); configureIosDevice('R1', 'interface GigabitEthernet0/0\\nip address 192.168.1.1 255.255.255.0\\nno shutdown\\nexit'); configurePcIp('PC1', false, '192.168.1.10', '255.255.255.0', '192.168.1.1', ''); configurePcIp('PC2', false, '192.168.1.20', '255.255.255.0', '192.168.1.1', '');";
+    try {
+        $se("runCode", js).then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "Router Lab deployed (R1 + SW1 + PC1 + PC2)" : "Router Lab failed", "Gateway 192.168.1.1");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Router Lab failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
+
+function toolExportTopology() {
+    try {
+        $se("mcpCanvasSummary").then(function(res) {
+            addEntry("ok", "Topology snapshot", res);
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Export failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}

@@ -108,3 +108,52 @@ Además del registro de actividad y la consola JS integrada, la pestaña **Tools
 - Basado en el proyecto original **[MCP-Packet-Tracer](https://github.com/Mats2208/MCP-Packet-Tracer)** creado por **Mateo (`@Mats2208`)**, publicado bajo licencia **MIT**.
 - Capa de Script Engine inspirada originalmente en **[PTBuilder](https://github.com/kimmknight/PTBuilder)** de **Kim Knight (`@kimmknight`)**.
 - Distribuido bajo la misma **[Licencia MIT](LICENSE)**.
+
+---
+
+## Mapa de protocolos y tecnologías soportadas
+
+```mermaid
+graph TB
+    MCP["Packet Tracer MCP (111 Tools)"]
+    MCP --> R["Routing"]
+    MCP --> S["Switching & Wi-Fi"]
+    MCP --> SEC["Seguridad & Servicios"]
+    MCP --> SIM["Simulación & Exámenes"]
+
+    R --> R1["Estático / Flotante"]
+    R --> R2["OSPF / EIGRP / RIP"]
+    R --> R3["BGP / HSRP / QoS"]
+
+    S --> S1["VLANs & Trunks (802.1Q)"]
+    S --> S2["STP / EtherChannel"]
+    S --> S3["Port Security & AP Wi-Fi"]
+
+    SEC --> SEC1["ACLs Estándar/Extendidas"]
+    SEC --> SEC2["NAT / PAT / Hardening SSH"]
+    SEC --> SEC3["DHCP / DNS / HTTP / Email"]
+
+    SIM --> SIM1["PDU paso a paso (Capas OSI)"]
+    SIM --> SIM2["Pings reales & Tablas MAC"]
+    SIM --> SIM3["Generador de exámenes .pka"]
+```
+
+---
+
+## Ejemplos de prompts para empezar
+
+- *"Crea una red con 1 switch 2960 y 4 PCs en la subred 172.16.10.0/24, haz ping entre ellos y simula el tráfico."*
+- *"Construye 3 routers en triángulo con OSPF, DHCP en cada LAN y 2 PCs por router."*
+- *"Audita la seguridad de todos los routers, configura SSH y añade una ACL."*
+- *"Crea un examen práctico .pka de VLANs con 1 switch y 4 PCs en español."*
+
+---
+
+## Compatibilidad con clientes MCP
+
+Funciona con cualquier cliente compatible con **Model Context Protocol (MCP)**:
+- **Antigravity** (`~/.gemini/config/mcp_config.json`)
+- **Claude Code** (`claude mcp add --scope user --transport stdio packet-tracer "--" ...`)
+- **Cursor** (`~/.cursor/mcp.json`)
+- **VS Code Copilot** (`.vscode/mcp.json`)
+- **Codex / OpenCode**
