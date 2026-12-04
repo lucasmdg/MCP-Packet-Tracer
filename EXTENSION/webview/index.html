@@ -220,6 +220,10 @@ textarea::placeholder { color: var(--text-3); }
       <button class="btn" onclick="toolClearCanvas()">Clear</button>
     </div>
     <div class="tool">
+      <div><div class="t">Health Check</div><div class="s">Verify HTTP bridge, file-bridge, token and canvas state at once</div></div>
+      <button class="btn" onclick="toolHealthCheck()">Run</button>
+    </div>
+    <div class="tool">
       <div><div class="t">Check bridge</div><div class="s">Round trip to the MCP server, and whether it is polling</div></div>
       <button class="btn" onclick="toolCheckBridge()">Run</button>
     </div>

@@ -157,3 +157,22 @@ Funciona con cualquier cliente compatible con **Model Context Protocol (MCP)**:
 - **Cursor** (`~/.cursor/mcp.json`)
 - **VS Code Copilot** (`.vscode/mcp.json`)
 - **Codex / OpenCode**
+
+---
+
+## Simulación y Exámenes `.pka`
+
+![Simulation & PKA Showcase](assets/simulation-showcase.jpg)
+
+---
+
+## Solución de problemas frecuentes (Troubleshooting)
+
+Basado en los problemas más comunes reportados por la comunidad al automatizar Cisco Packet Tracer:
+
+| Problema | Causa | Solución |
+| :--- | :--- | :--- |
+| **Windows Defender bloquea el `.pts`** | Un `.pts` descargado de internet no está firmado digitalmente | Compila tu propio `.pts` localmente dentro de Packet Tracer usando `1_Script_Engine/` y `2_Custom_Interfaces/` (ver [PASO_A_PASO.md](PASO_A_PASO.md)) |
+| **El primer `ping` falla tras cablear un switch** | STP tarda ~30 s en pasar los puertos de naranja a verde (*Forwarding*) | Pulsa **Fast Forward (STP)** en el Control Center o usa `pt_fast_forward()` |
+| **El puente HTTP `:54321` no responde** | El servidor MCP aún no ha arrancado o rotó el token | Inicia tu agente MCP, pulsa **Reload token** o usa **Health Check**; si cierras la ventana, el **File Bridge** toma el relevo |
+| **Comandos IOS rechazados** | Packet Tracer no soporta el 100 % de IOS-XE | El servidor verifica cada línea y devuelve `rejected_lines` sin colgar Packet Tracer |

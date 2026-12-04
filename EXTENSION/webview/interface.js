@@ -662,3 +662,10 @@ function toolQuickSave() {
         addEntry("err", "Script Engine unavailable", String(e));
     }
 }
+
+function toolHealthCheck() {
+    var msg = "HTTP: " + (S.bridgeUp ? "UP" : "DOWN") + " | Token: " + (S.tokenOk ? "OK" : "MISSING") + " | Commands: " + S.commandCount;
+    addEntry(S.bridgeUp && S.tokenOk ? "ok" : "warn", "Health Check", msg);
+    toolCanvas();
+    showTab("activity");
+}
