@@ -626,3 +626,39 @@ function toolExportTopology() {
         addEntry("err", "Script Engine unavailable", String(e));
     }
 }
+
+function setConsole(snippet) {
+    var el = document.getElementById("code");
+    if (el) {
+        el.value = snippet;
+        try { $putData("code", snippet); } catch(e) {}
+    }
+}
+
+function toolQuickOspf() {
+    var js = "lwAddDevice('R1', 0, '2911', 500, 120); lwAddDevice('R2', 0, '2911', 320, 340); lwAddDevice('R3', 0, '2911', 680, 340); lwAddLink('R1', 'GigabitEthernet0/0', 'R2', 'GigabitEthernet0/0', 'cross'); lwAddLink('R2', 'GigabitEthernet0/1', 'R3', 'GigabitEthernet0/1', 'cross'); lwAddLink('R3', 'GigabitEthernet0/0', 'R1', 'GigabitEthernet0/1', 'cross'); configureIosDevice('R1', 'interface GigabitEthernet0/0\\nip address 10.0.12.1 255.255.255.252\\nno shutdown\\ninterface GigabitEthernet0/1\\nip address 10.0.13.1 255.255.255.252\\nno shutdown\\nrouter ospf 1\\nnetwork 10.0.0.0 0.255.255.255 area 0\\nexit'); configureIosDevice('R2', 'interface GigabitEthernet0/0\\nip address 10.0.12.2 255.255.255.252\\nno shutdown\\ninterface GigabitEthernet0/1\\nip address 10.0.23.1 255.255.255.252\\nno shutdown\\nrouter ospf 1\\nnetwork 10.0.0.0 0.255.255.255 area 0\\nexit'); configureIosDevice('R3', 'interface GigabitEthernet0/1\\nip address 10.0.23.2 255.255.255.252\\nno shutdown\\ninterface GigabitEthernet0/0\\nip address 10.0.13.2 255.255.255.252\\nno shutdown\\nrouter ospf 1\\nnetwork 10.0.0.0 0.255.255.255 area 0\\nexit');";
+    try {
+        $se("runCode", js).then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "OSPF Triangle deployed (R1-R2-R3)" : "OSPF Triangle failed", "Area 0 (/30 links)");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "OSPF Triangle failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
+
+function toolQuickSave() {
+    var js = "ipc.appWindow().fileSaveAs('C:/MCP packet tracer/proyectos/quick_save.pkt');";
+    try {
+        $se("runCode", js).then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "Saved to proyectos/quick_save.pkt" : "Save failed");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Save failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}

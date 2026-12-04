@@ -192,6 +192,14 @@ textarea::placeholder { color: var(--text-3); }
       <button class="btn" onclick="toolQuickRouterLab()">Build</button>
     </div>
     <div class="tool">
+      <div><div class="t">Quick OSPF Triangle (3 Routers)</div><div class="s">Deploy 3x 2911 routers in a triangle with OSPF Area 0</div></div>
+      <button class="btn" onclick="toolQuickOspf()">Build</button>
+    </div>
+    <div class="tool">
+      <div><div class="t">Save Project (.pkt)</div><div class="s">Save active topology to proyectos/quick_save.pkt</div></div>
+      <button class="btn" onclick="toolQuickSave()">Save</button>
+    </div>
+    <div class="tool">
       <div><div class="t">Export Topology</div><div class="s">Dump all devices, links and IPs to the Activity log</div></div>
       <button class="btn" onclick="toolExportTopology()">Export</button>
     </div>
@@ -244,7 +252,11 @@ textarea::placeholder { color: var(--text-3); }
   <div class="console">
     <textarea id="code" spellcheck="false" placeholder="// JavaScript for Packet Tracer's Script Engine&#10;reportResult(getDevices('router'))"></textarea>
     <div class="console-bar">
-      <span class="quiet">Runs in Packet Tracer through the bridge · Ctrl+Enter</span>
+      <span class="quiet">Presets:</span>
+      <button class="quiet" onclick="setConsole('getDevices(\'router\')')">Routers</button>
+      <button class="quiet" onclick="setConsole('mcpCanvasSummary()')">Summary</button>
+      <button class="quiet" onclick="setConsole('ipc.network().getLinkCount()')">Links</button>
+      <span class="spacer"></span>
       <button class="btn" onclick="clearCode()">Clear</button>
       <button class="btn solid" id="runBtn" onclick="runConsole()">Run</button>
     </div>
