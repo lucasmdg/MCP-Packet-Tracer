@@ -492,3 +492,45 @@ function pad2(n) { return n < 10 ? "0" + n : String(n); }
 function escapeHtml(str) {
     return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 }
+
+// ---------------------------------------------------------- Quick Actions ---
+
+function toolListDevices() {
+    try {
+        $se("getDevices").then(function(list) {
+            var arr = Array.isArray(list) ? list : [];
+            addEntry("ok", "Canvas devices (" + arr.length + ")", arr.length ? arr.join(", ") : "Empty canvas");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "List devices failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
+
+function toolFastForward() {
+    try {
+        $se("runCode", "ipc.appWindow().getActiveWorkspace().fastForwardTime();").then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "Fast-forwarded PT clock" : "Fast-forward failed");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Fast-forward failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}
+
+function toolToggleSim() {
+    try {
+        $se("runCode", "var sim = ipc.simulation(); sim.setSimulationMode(!sim.isSimulationMode());").then(function(ok) {
+            addEntry(ok ? "ok" : "err", ok ? "Toggled Simulation / Realtime mode" : "Toggle failed");
+            showTab("activity");
+        }).catch(function(e) {
+            addEntry("err", "Toggle failed", String(e));
+        });
+    } catch(e) {
+        addEntry("err", "Script Engine unavailable", String(e));
+    }
+}

@@ -175,6 +175,18 @@ textarea::placeholder { color: var(--text-3); }
   <div class="list" id="list"></div>
   <div class="tools" id="tools">
     <div class="tool">
+      <div><div class="t">List devices</div><div class="s">Show all devices currently on the Packet Tracer canvas</div></div>
+      <button class="btn" onclick="toolListDevices()">Run</button>
+    </div>
+    <div class="tool">
+      <div><div class="t">Fast Forward (STP)</div><div class="s">Advance Packet Tracer clock to converge switch ports immediately</div></div>
+      <button class="btn" onclick="toolFastForward()">Run</button>
+    </div>
+    <div class="tool">
+      <div><div class="t">Toggle Simulation</div><div class="s">Switch between Realtime and Simulation mode</div></div>
+      <button class="btn" onclick="toolToggleSim()">Toggle</button>
+    </div>
+    <div class="tool">
       <div><div class="t">Check bridge</div><div class="s">Round trip to the MCP server, and whether it is polling</div></div>
       <button class="btn" onclick="toolCheckBridge()">Run</button>
     </div>
