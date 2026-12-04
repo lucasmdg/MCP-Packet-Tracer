@@ -64,3 +64,7 @@ pt_union.txt
 /.dev/
 /.superpowers/
 /screenshots_*/
+
+# Local user projects and compiled Packet Tracer modules
+proyectos/
+*.pts
